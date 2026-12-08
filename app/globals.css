@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+.container-shell {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@layer components {
+  .site-nav-link {
+    @apply flex min-h-11 items-center gap-2 rounded-sm px-3 text-left text-sm font-semibold uppercase tracking-wide text-white lg:text-xs 2xl:text-sm;
+    transition: color 160ms ease, text-shadow 160ms ease;
+  }
+
+  .site-nav-link[aria-current="page"],
+  .site-nav-link[data-active="true"] {
+    @apply text-brand-500;
+  }
+
+  .site-nav-link:hover,
+  .site-nav-link:focus-visible {
+    @apply text-brand-400;
+    text-shadow: 0 0 7px rgba(96, 255, 63, 0.9), 0 0 15px rgba(75, 248, 48, 0.55);
+  }
+
+  .site-nav-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .site-nav-chevron {
+    @apply h-1.5 w-1.5 shrink-0 -translate-y-0.5 rotate-45 border-b border-r border-current;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-link {
+      transition: none;
+    }
+  }
+}
+
+.section-pad {
+  @apply py-16 sm:py-20;
+}
+
+.card {
+  @apply rounded-[28px] border border-slate-200 bg-white shadow-soft;
+}
+
+.dark .card {
+  @apply border-slate-800 bg-slate-950;
+}
+
+.prose-copy p {
+  @apply text-lg leading-8 text-slate-600;
+}
+
+.dark .prose-copy p {
+  @apply text-slate-300;
+}
+
+.prose-copy p + p {
+  @apply mt-4;
+}
+
+.prose-copy ul {
+  @apply mt-6 space-y-3;
+}
+
+.prose-copy li {
+  @apply flex items-start gap-3 text-base leading-7 text-slate-700;
+}
+
+.dark .prose-copy li {
+  @apply text-slate-200;
+}
+
+.prose-copy li::before {
+  content: '';
+  @apply mt-3 block h-2.5 w-2.5 shrink-0 rounded-full bg-brand-600 dark:bg-brand-500;
+}
+
+input,
+textarea,
+select {
+  @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-600;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  @apply border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-400 focus:border-brand-500;
+}
