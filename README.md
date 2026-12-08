@@ -31,5 +31,5 @@ Then open `http://localhost:3000`.
 ## Next steps
 
 1. Replace remote image URLs with local assets in `/public`.
-2. Wire the contact form to correct email.
+2. Wire the contact form to correct email, confirm it works.
 3. Add favicon, Open Graph image, and analytics.
