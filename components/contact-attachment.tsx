@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent } from 'react';
+import { attachmentLimit } from '@/lib/contact';
 
 function attachmentKey(file: File) {
   return JSON.stringify([file.name, file.size, file.lastModified, file.type]);
@@ -35,7 +36,9 @@ export function ContactAttachment() {
   return (
     <div className="min-w-0 sm:col-span-2">
       <label className="block">
-        <span className="mb-2 block text-sm font-semibold">Attach files (optional)</span>
+        <span className="mb-2 block text-sm font-semibold">
+          Attach files (optional) <span className="font-normal text-slate-600 dark:text-slate-400">{attachmentLimit}</span>
+        </span>
         <input
           ref={fileInput}
           type="file"

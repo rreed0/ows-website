@@ -1,5 +1,5 @@
-import { ContactAttachment } from '@/components/contact-attachment';
-import { business, servicePages } from '@/lib/site-data';
+import { ContactForm } from '@/components/contact-form';
+import { business } from '@/lib/site-data';
 
 export function ContactPanel() {
   return (
@@ -9,30 +9,7 @@ export function ContactPanel() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700 dark:text-brand-500">Request a free estimate</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 dark:text-slate-50">Tell us how we can help</h2>
 
-          <form className="mt-8 grid gap-4 sm:grid-cols-2">
-            <input placeholder="Full name" name="name" />
-            <input placeholder="Phone number" name="phone" />
-            <input placeholder="Email address" name="email" className="sm:col-span-2" />
-            <div className="relative sm:col-span-2">
-              <select name="service" className="appearance-none pr-10" defaultValue="">
-                <option value="" disabled>
-                  Select a service
-                </option>
-                {servicePages.map((service) => (
-                  <option key={service.slug} value={service.title}>
-                    {service.title}
-                  </option>
-                ))}
-                <option value="Other">Other</option>
-              </select>
-              <span aria-hidden="true" className="pointer-events-none absolute right-5 top-1/2 h-1.5 w-1.5 -translate-y-1 rotate-45 border-b border-r border-current" />
-            </div>
-            <textarea className="min-h-[160px] sm:col-span-2" placeholder="Tell us about your project or system issue" name="message" />
-            <ContactAttachment />
-            <button type="button" className="rounded-full bg-brand-500 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-brand-400 sm:w-fit">
-              Send Request
-            </button>
-          </form>
+          <ContactForm />
         </div>
 
         <div className="rounded-[28px] bg-slate-950 p-8 text-white shadow-soft sm:p-10">
