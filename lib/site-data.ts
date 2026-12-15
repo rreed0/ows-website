@@ -35,7 +35,6 @@ export const navItems = [
   { href: '/services/septic-system-repair-services', label: 'Septic System Repair Services' },
   { href: '/services/public-water-system-services', label: 'Public Water System Services' },
   { href: '/testimonials', label: 'Testimonials' },
-  { href: '/payment-portal', label: 'Payment Portal' },
   { href: '/contact', label: 'Contact' },
 ];
 

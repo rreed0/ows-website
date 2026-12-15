@@ -12,7 +12,6 @@ const primaryLinks = [
   { href: '/about-us', label: 'About Us' },
   { label: 'Services', links: serviceLinks },
   { href: '/testimonials', label: 'Testimonials' },
-  { href: '/payment-portal', label: 'Payment Portal'},
   { href: '/contact', label: 'Contact' },
 ];
 
